@@ -1,0 +1,31 @@
+/* The original Stack mark, expanded into a layered product illustration. */
+.layer-emblem{display:block;position:absolute;right:0;top:28px;width:225px;height:250px;line-height:1;letter-spacing:0;isolation:isolate}
+.layer-emblem svg{display:block;width:100%;height:100%;overflow:visible;animation:stack-float 7s ease-in-out infinite}
+.layer-piece{transform-box:view-box;transform-origin:100px 110px}
+.layer-top{animation:stack-top 7s cubic-bezier(.45,0,.25,1) infinite}
+.layer-middle{animation:stack-middle 7s cubic-bezier(.45,0,.25,1) infinite}
+.layer-bottom{animation:stack-bottom 7s cubic-bezier(.45,0,.25,1) infinite}
+.layer-shadow{opacity:.09;transform-origin:100px 201px;animation:stack-shadow 7s ease-in-out infinite}
+.layer-axis{opacity:.35}
+.layer-emblem:hover .layer-piece,.layer-emblem:hover svg{animation-play-state:paused}
+.layer-hover{transition:transform 1.8s ease-in-out}.layer-emblem:hover .layer-hover-top{transform:translateY(-16px)}
+.layer-emblem:hover .layer-hover-bottom{transform:translateY(16px)}
+.layer-emblem:hover .layer-shadow{animation-play-state:paused;opacity:.08}
+
+.eco-layers{position:relative;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.eco-layers .layer-emblem{position:relative;top:auto;right:auto;width:300px;height:310px}
+.layers-caption{font-size:8px;font-weight:600;letter-spacing:1.6px;color:#78896e;text-align:center;margin-top:10px}
+/* Small brand marks unfold once on hover, without perpetual motion in navigation. */
+.logo .brand-symbol polygon{transition:transform 1.4s ease-in-out}
+.logo:hover .brand-symbol polygon:nth-child(1){transform:translateY(3px)}
+.logo:hover .brand-symbol polygon:nth-child(n+3){transform:translateY(-3px)}
+@keyframes stack-top{0%,12%,88%,100%{transform:translateY(-17px)}40%,62%{transform:translateY(-49px)}}
+@keyframes stack-middle{0%,12%,88%,100%{transform:translateY(0)}40%,62%{transform:translateY(-2px)}}
+@keyframes stack-bottom{0%,12%,88%,100%{transform:translateY(17px)}40%,62%{transform:translateY(45px)}}
+@keyframes stack-shadow{0%,12%,88%,100%{transform:scaleX(.75);opacity:.14}40%,62%{transform:scaleX(1);opacity:.07}}
+@keyframes stack-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+@media(max-width:1100px){.hero .layer-emblem{width:175px;height:210px;top:30px}.eco-layers .layer-emblem{width:250px;height:280px}}
+@media(max-width:760px){.hero .layer-emblem{position:relative;top:auto;right:auto;width:120px;height:115px;margin:14px 0 -4px auto}.eco-layers{min-height:240px;margin-bottom:30px}.eco-layers .layer-emblem{width:230px;height:240px}.layers-caption{font-size:7px}.hero h1{margin-bottom:23px}}
+@media(prefers-reduced-motion:reduce){.layer-emblem svg,.layer-piece,.layer-shadow{animation:none!important;transition:none!important}.layer-top,.layer-emblem:hover .layer-top{transform:translateY(-28px)}.layer-middle,.layer-emblem:hover .layer-middle{transform:translateY(0)}.layer-bottom,.layer-emblem:hover .layer-bottom{transform:translateY(28px)}.layer-shadow{opacity:.1}.logo:hover .brand-symbol polygon{transform:none}}
+
+@media(prefers-reduced-motion:reduce){.layer-hover{transition:none!important;transform:none!important}}
