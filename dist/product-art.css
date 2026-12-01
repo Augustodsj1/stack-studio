@@ -1,5 +1,7 @@
-.project-showcase{max-width:1280px;margin-inline:auto;width:calc(100% - 48px)}
-.showcase-visual.showing-art{min-height:0;aspect-ratio:1672/941;background:#000}
+.project-showcase{max-width:1280px;margin-inline:auto;width:calc(100% - 48px);border:1px solid #203b2e24;border-radius:24px;background:color-mix(in srgb,var(--project-tint) 55%,#fff);box-shadow:0 2px 4px #19332604,0 20px 56px -24px #19332626}
+.showcase-visual.showing-art{min-height:0;aspect-ratio:1672/941;background:#000;margin:0 24px;border:1px solid #102a2140;border-radius:16px;box-shadow:0 1px 2px #102a2114,0 8px 24px -12px #102a2140}
+.showcase-visual:focus-visible{outline:2px solid var(--project-color);outline-offset:4px}
+.project-showcase .showcase-footer{border-top:0;padding-top:30px}
 .showcase-visual.showing-art:before{display:none}
 .showcase-artwork{position:absolute;inset:0;margin:0}
 .showcase-artwork picture{display:block;width:100%;height:100%}
@@ -9,4 +11,4 @@
 .showcase-art-copy>span{display:block;font-size:.875rem;font-weight:600;letter-spacing:.06em;color:#67e6ac}
 .showcase-art-copy>p{font:600 clamp(1.8rem,3.6vw,3.8rem)/1.12 Manrope,sans-serif;letter-spacing:-.04em;margin:24px 0}
 .showcase-art-copy>small{display:block;font-size:1rem;line-height:1.7;color:#d9e3dc;max-width:300px}
-@media(max-width:760px){.project-showcase{width:calc(100% - 20px)}.showcase-visual.showing-art{aspect-ratio:1122/1402}.artwork-portrait .showcase-artwork picture{position:static;width:100%}.showcase-art-copy{display:none}.showcase-tabs button{font-size:.875rem!important}.showcase-info h3{font-size:1.6rem}.showcase-intro,.showcase-description,.project-contact,.showcase-demo{font-size:.875rem!important}.showcase-intro{max-width:260px}}
+@media(max-width:760px){.project-showcase{width:calc(100% - 32px);border-radius:20px}.showcase-visual.showing-art{aspect-ratio:1122/1402;margin:0 12px;border-radius:12px}.project-showcase .showcase-heading{padding-bottom:20px}.project-showcase .showcase-footer{padding-top:24px}.artwork-portrait .showcase-artwork picture{position:static;width:100%}.showcase-art-copy{display:none}.showcase-tabs button{font-size:.875rem!important}.showcase-info h3{font-size:1.6rem}.showcase-intro,.showcase-description,.project-contact,.showcase-demo{font-size:.875rem!important}.showcase-intro{max-width:260px}}
