@@ -8,7 +8,7 @@ window.STACK_PROJECTS = [
 ];
 
 // Artes de apresentação fornecidas pela equipe em “Artes Stack” no Notion.
-// As capturas acima continuam disponíveis na visualização do protótipo.
+// Arquivos sem perda; as capturas anteriores ficam apenas como referência de origem.
 {
   const artworks = {
     fila: { file: 'fila', alt: 'Ilustração de uma recepcionista com o painel de filas do Cadillac e o acompanhamento pelo celular.' },
@@ -20,8 +20,8 @@ window.STACK_PROJECTS = [
   window.STACK_PROJECTS.forEach(project => {
     const artwork = artworks[project.id];
     project.artwork = {
-      desktop: `assets/products/${artwork.file}-${artwork.portrait ? 'portrait' : 'landscape'}.webp`,
-      mobile: `assets/products/${artwork.file}-portrait.webp`,
+      desktop: `assets/products/${artwork.file}-${artwork.portrait ? 'portrait' : 'landscape'}-original.webp`,
+      mobile: `assets/products/${artwork.file}-portrait-original.webp`,
       portrait: Boolean(artwork.portrait),
       alt: artwork.alt
     };

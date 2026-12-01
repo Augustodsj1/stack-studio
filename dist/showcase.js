@@ -3,7 +3,6 @@
   if (!root || !window.STACK_PROJECTS?.length) return;
   const projects = window.STACK_PROJECTS;
   let selected = 0;
-  let view = 'presentation';
   const tabs = root.querySelector('.showcase-tabs');
   const panel = root.querySelector('#showcase-panel');
   const details = root.querySelector('.showcase-details');
@@ -12,22 +11,10 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let animation;
   tabs.innerHTML = projects.map((p, i) => `<button type="button" role="tab" id="project-tab-${p.id}" aria-controls="showcase-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-index="${i}"><span class="tab-index">0${i + 1}</span>${p.label || p.name}<span class="tab-indicator" aria-hidden="true">↗</span></button>`).join('');
-  const viewControls = document.createElement('div');
-  viewControls.className = 'showcase-view-controls';
-  viewControls.innerHTML = '<div class="showcase-view-switch" role="group" aria-label="Visualização do projeto"><button type="button" data-view="presentation" aria-pressed="true" aria-controls="showcase-panel">Apresentação</button><button type="button" data-view="screens" aria-pressed="false" aria-controls="showcase-panel">Telas do protótipo</button></div><p class="showcase-view-caption">Ilustrações dos nossos produtos.</p>';
-  root.querySelector('.showcase-heading').after(viewControls);
-  viewControls.addEventListener('click', event => {
-    const button = event.target.closest('[data-view]');
-    if (!button || button.dataset.view === view) return;
-    view = button.dataset.view;
-    render(selected);
-  });
   function render(index, focus = false, direction = 1, initial = false) {
     selected = (index + projects.length) % projects.length;
     const p = projects[selected];
-    const showArt = view === 'presentation' && Boolean(p.artwork);
-    viewControls.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
-    viewControls.querySelector('.showcase-view-caption').textContent = showArt ? 'Ilustrações de apresentação dos produtos.' : 'Capturas do protótipo com dados demonstrativos.';
+    const showArt = Boolean(p.artwork);
     animation?.cancel();
     tabs.querySelectorAll('button').forEach((b, i) => {
       b.setAttribute('aria-selected', String(i === selected));
@@ -106,39 +93,15 @@
       }
       visual.prepend(artwork);
     }
-    visual.classList.toggle('terminal-project',p.presentation==='terminal');
-    visual.querySelector('.terminal-intro')?.remove();
-    if(p.presentation==='terminal'){
-      const intro=document.createElement('div');intro.className='terminal-intro';
-      const label=document.createElement('small'),title=document.createElement('h3'),caption=document.createElement('p');
-      label.textContent='O SOFTWARE ENCONTRA A OPERAÇÃO';title.textContent=p.name;caption.textContent=p.intro;
-      intro.append(label,title,caption);visual.append(intro);
-    }
     document.dispatchEvent(new CustomEvent('stack:project',{detail:p}));
-    root.querySelector('.showcase-image-note').textContent = p.webImage || p.mobileImage
-      ? 'TELAS DO PROTÓTIPO · DADOS DEMONSTRATIVOS'
-      : 'COMPOSIÇÃO ILUSTRATIVA · OS PRINTS REAIS SERÃO ADICIONADOS EM BREVE';
-    root.querySelector('.showcase-visual').classList.toggle('showing-prototype', Boolean(p.webImage || p.mobileImage));
     counter.textContent = `${String(selected + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
     root.querySelector('.showcase-status').textContent = `Projeto ${selected + 1} de ${projects.length}: ${p.name}`;
     details.open = false;
     root.querySelectorAll('[data-project-name]').forEach(el => el.textContent = p.name);
-    ['web', 'mobile'].forEach(type => {
-      const screen = root.querySelector(`[data-screen="${type}"]`);
-      screen.querySelector('img')?.remove();
-      screen.classList.remove('has-image');
-      if (p[`${type}Image`]) {
-        const img = document.createElement('img');
-        img.alt = `Tela ${type === 'web' ? 'web' : 'mobile'} do ${p.name}`;
-        img.addEventListener('load', () => { if (img.isConnected) screen.classList.add('has-image'); }, { once: true });
-        img.src = p[`${type}Image`];
-        screen.append(img);
-      }
-    });
     if (!initial && !reduced.matches) {
       animation = panel.animate([
-        { opacity: 0, transform: `translateX(${direction * 32}px) scale(.985)` },
-        { opacity: 1, transform: 'translateX(0) scale(1)' }
+        { opacity: 0, transform: `translateX(${direction * 24}px)` },
+        { opacity: 1, transform: 'translateX(0)' }
       ], { duration: 480, easing: 'cubic-bezier(.2,.7,.25,1)' });
     }
   }
