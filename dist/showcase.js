@@ -3,6 +3,7 @@
   if (!root || !window.STACK_PROJECTS?.length) return;
   const projects = window.STACK_PROJECTS;
   let selected = 0;
+  let view = 'presentation';
   const tabs = root.querySelector('.showcase-tabs');
   const panel = root.querySelector('#showcase-panel');
   const details = root.querySelector('.showcase-details');
@@ -11,9 +12,22 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let animation;
   tabs.innerHTML = projects.map((p, i) => `<button type="button" role="tab" id="project-tab-${p.id}" aria-controls="showcase-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-index="${i}"><span class="tab-index">0${i + 1}</span>${p.label || p.name}<span class="tab-indicator" aria-hidden="true">↗</span></button>`).join('');
+  const viewControls = document.createElement('div');
+  viewControls.className = 'showcase-view-controls';
+  viewControls.innerHTML = '<div class="showcase-view-switch" role="group" aria-label="Visualização do projeto"><button type="button" data-view="presentation" aria-pressed="true" aria-controls="showcase-panel">Apresentação</button><button type="button" data-view="screens" aria-pressed="false" aria-controls="showcase-panel">Telas do protótipo</button></div><p class="showcase-view-caption">Ilustrações dos nossos produtos.</p>';
+  root.querySelector('.showcase-heading').after(viewControls);
+  viewControls.addEventListener('click', event => {
+    const button = event.target.closest('[data-view]');
+    if (!button || button.dataset.view === view) return;
+    view = button.dataset.view;
+    render(selected);
+  });
   function render(index, focus = false, direction = 1, initial = false) {
     selected = (index + projects.length) % projects.length;
     const p = projects[selected];
+    const showArt = view === 'presentation' && Boolean(p.artwork);
+    viewControls.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    viewControls.querySelector('.showcase-view-caption').textContent = showArt ? 'Ilustrações de apresentação dos produtos.' : 'Capturas do protótipo com dados demonstrativos.';
     animation?.cancel();
     tabs.querySelectorAll('button').forEach((b, i) => {
       b.setAttribute('aria-selected', String(i === selected));
@@ -48,18 +62,50 @@
       link.href = p.demoUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Explorar protótipo ↗';
+      link.textContent = 'Explorar protótipo';
       actions.append(link);
     }
     const contact=document.createElement('a');
     contact.className='project-contact';
     contact.href=window.StackContact?.projectHref(p) || '#contato';
-    contact.textContent=window.StackContact?.hasWhatsApp ? 'Conversar sobre este projeto no WhatsApp ↗' : 'Quero conversar sobre este projeto ↗';
+    contact.textContent=window.StackContact?.hasWhatsApp ? 'Conversar sobre este projeto no WhatsApp' : 'Quero conversar sobre este projeto';
     if(window.StackContact?.hasWhatsApp){contact.target='_blank';contact.rel='noopener noreferrer';}
     contact.addEventListener('click',e=>{if(!window.StackContact?.hasWhatsApp){e.preventDefault();window.StackContact?.openProject(p.id);}});
     actions.append(contact);
     details.before(actions);
     const visual=root.querySelector('.showcase-visual');
+    visual.classList.toggle('showing-art', showArt);
+    visual.classList.toggle('artwork-portrait', showArt && p.artwork.portrait);
+    visual.querySelector('.showcase-artwork')?.remove();
+    if (showArt) {
+      const artwork = document.createElement('figure');
+      artwork.className = 'showcase-artwork';
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.media = '(max-width: 760px)';
+      source.srcset = p.artwork.mobile;
+      const image = document.createElement('img');
+      image.alt = p.artwork.alt;
+      image.width = p.artwork.portrait ? 1122 : 1672;
+      image.height = p.artwork.portrait ? 1402 : 941;
+      image.decoding = 'async';
+      image.src = p.artwork.desktop;
+      picture.append(source, image);
+      artwork.append(picture);
+      if (p.artwork.portrait) {
+        const copy = document.createElement('figcaption');
+        copy.className = 'showcase-art-copy';
+        const label = document.createElement('span');
+        label.textContent = p.name;
+        const title = document.createElement('p');
+        title.textContent = 'Um pedido. Toda a operação conectada.';
+        const caption = document.createElement('small');
+        caption.textContent = p.intro;
+        copy.append(label, title, caption);
+        artwork.append(copy);
+      }
+      visual.prepend(artwork);
+    }
     visual.classList.toggle('terminal-project',p.presentation==='terminal');
     visual.querySelector('.terminal-intro')?.remove();
     if(p.presentation==='terminal'){

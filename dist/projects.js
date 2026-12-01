@@ -6,3 +6,24 @@ window.STACK_PROJECTS = [
   { id: 'karavana', name: 'Karavana', category: 'TURISMO · VIAGENS E PASSAGEIROS', intro: 'Cada viagem organizada em um só lugar.', description: 'Protótipo para organizar excursões, viagens e passageiros. Conheça os painéis da empresa, as informações de frota, a ocupação das viagens e os fluxos mobile e desktop. A demonstração também oferece experiências para passageiro e operador.', color: '#8d7110', tint: '#f0edda', webImage: 'assets/karavana-web.webp', mobileImage: 'assets/karavana-mobile.webp', demoUrl: 'https://karavana-prototipos.vercel.app/?tab=prototype&audience=organizer&surface=mobile' },
   { id: 'almanutri', name: 'AlMaNutri', category: 'NUTRIÇÃO · CONSULTÓRIO E PACIENTE', intro: 'O cuidado continua além da consulta.', description: 'Conheça o painel do nutricionista e as experiências mobile do paciente. O protótipo apresenta agenda, pacientes, anamnese e plano alimentar, além de acompanhamento de consultas e do plano no aplicativo. As telas usam dados demonstrativos.', color: '#2c843c', tint: '#e2ecdf', webImage: 'assets/alma-web.webp', mobileImage: 'assets/alma-mobile.webp', demoUrl: 'https://prototiposhtml.vercel.app/' }
 ];
+
+// Artes de apresentação fornecidas pela equipe em “Artes Stack” no Notion.
+// As capturas acima continuam disponíveis na visualização do protótipo.
+{
+  const artworks = {
+    fila: { file: 'fila', alt: 'Ilustração de uma recepcionista com o painel de filas do Cadillac e o acompanhamento pelo celular.' },
+    cadillac: { file: 'delivery', portrait: true, alt: 'Ilustração de um entregador de bicicleta levando um pedido, com a frase Seu pedido tá voando.' },
+    apetito: { file: 'appetito', alt: 'Ilustração de um garçom com as comandas do Appetito nas interfaces web e mobile.' },
+    karavana: { file: 'karavana', alt: 'Ilustração de uma viajante com as rotas e os painéis de viagens do Karavana.' },
+    almanutri: { file: 'almanutri', alt: 'Ilustração de uma nutricionista com o painel de consultas e o aplicativo do paciente AlMaNutri.' }
+  };
+  window.STACK_PROJECTS.forEach(project => {
+    const artwork = artworks[project.id];
+    project.artwork = {
+      desktop: `assets/products/${artwork.file}-${artwork.portrait ? 'portrait' : 'landscape'}.webp`,
+      mobile: `assets/products/${artwork.file}-portrait.webp`,
+      portrait: Boolean(artwork.portrait),
+      alt: artwork.alt
+    };
+  });
+}

@@ -23,3 +23,9 @@ Site: https://augustodsj1.github.io/stack-studio/
 Formulário: https://augustodsj1.github.io/stack-studio/contato.html
 
 O workflow `.github/workflows/pages.yml` verifica o JavaScript e publica somente `dist/` a cada push em `main`. Edite os arquivos desta cópia para atualizar a publicação no GitHub. A hospedagem anterior tem um ciclo de publicação separado.
+
+## Artes dos produtos
+
+A vitrine abre com as ilustrações fornecidas pela equipe na página [Artes Stack](https://app.notion.com/p/breakweb/Artes-Stack-4253451044eb80fab1e9c2e0c7519e17). Os arquivos estão otimizados em WebP em `dist/assets/products/`, com variantes horizontais e verticais selecionadas por `<picture>`. O Delivery usa sua arte vertical em uma composição com texto no desktop. Nenhuma imagem é cortada.
+
+O seletor Apresentação / Telas do protótipo preserva as capturas anteriores e os links para explorar as demonstrações. A configuração das artes fica em `dist/projects.js`; a apresentação em `dist/product-art.css` e `dist/showcase.js`. A interface distingue ilustrações de apresentação e capturas com dados demonstrativos.
